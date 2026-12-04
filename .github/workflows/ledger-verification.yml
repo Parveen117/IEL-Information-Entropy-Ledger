@@ -1,0 +1,24 @@
+name: Ledger verification
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the published demonstration ledger
+        run: python iel1_cli_v2.py verify --dir demo_ledger
+      - name: Reproduce the documented ledger transitions
+        run: |
+          ledger="$RUNNER_TEMP/iel-demo"
+          python iel1_cli_v2.py init --dir "$ledger" --I 42
+          python iel1_cli_v2.py commit-effect --dir "$ledger" --effect 123 --note "CI effect"
+          python iel1_cli_v2.py commit-file --dir "$ledger" --file sample_evidence.txt --note "CI file proof"
+          python iel1_cli_v2.py verify --dir "$ledger" --strict-files
