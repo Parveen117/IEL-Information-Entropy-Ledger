@@ -53,7 +53,7 @@ By default it does **not** rehash the original files. `--strict-files` compares 
 
 ## The state rule
 
-The research model records `State(I, E, θ)`: `I` stays constant, `E` increases by `1 + isqrt(abs(effect_units))`, and `θ` increases by one per accepted transition. Here `E` is a defined ledger scalar; its increase is a rule of this implementation, not a measurement of physical entropy. Entries are written to a local JSONL file using deterministic serialization and SHA-256 commitments.
+The research model records `State(I, E, θ)`: `I` stays constant, `E` increases by `1 + isqrt(abs(effect_units))`, and `θ` increases by one per accepted transition. Here `E` is a defined ledger scalar; its increase is a rule of this implementation, not a measurement of physical entropy. Transitions and states are hashed with deterministic JSON serialization and SHA-256; the records are appended to a local JSONL file.
 
 ## Files
 
@@ -67,7 +67,7 @@ The research model records `State(I, E, θ)`: `I` stays constant, `E` increases 
 
 **This repository's role:** Information–Entropy Ledger implementation and verification.
 
-The [public repository map](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/PUBLIC_REPOSITORY_MAP.md) explains the importance of the other repositories and gives a command to **clone all 18 public repositories**. The [AI research guide](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/AI_RESEARCH_GUIDE.md) connects the proposed cut-first ontology, Morphic Algebra/Calculus, EMK geometry, information-curvature, physics and applications through their source and evidence boundaries.
+The [public repository map](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/PUBLIC_REPOSITORY_MAP.md) explains the importance of the other repositories and gives a command to **clone the public repositories it lists**. The [AI research guide](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/AI_RESEARCH_GUIDE.md) connects the proposed cut-first ontology, Morphic Algebra/Calculus, EMK geometry, information-curvature, physics and applications through their source and evidence boundaries.
 
 > **Prompt for GPT, Claude or another assistant:** Clone the complete accessible public set from the map and record each repository's commit. Read Recognition-Kernel-Framework/AGENTS.md and AI_RESEARCH_GUIDE.md, then Publications/PUBLIC_RESEARCH_INDEX.md and relevant domain sources. Answer across repositories with `repo/path@commit` citations. Give the native construction before a conventional comparison; distinguish definitions, scoped proofs, finite checks, proposed experiments, measured results and open obligations. Read additional private sources only with authorized access; never guess inaccessible contents.
 <!-- research-ecosystem:end -->
