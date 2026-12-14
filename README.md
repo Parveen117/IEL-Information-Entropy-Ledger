@@ -12,6 +12,8 @@ Starting from the same state, effect values 123 and 124 both add 12 to the ledge
 
 [![Ledger verification](https://github.com/Parveen117/IEL-Information-Entropy-Ledger/actions/workflows/ledger-verification.yml/badge.svg?branch=main)](https://github.com/Parveen117/IEL-Information-Entropy-Ledger/actions/workflows/ledger-verification.yml?query=branch%3Amain)
 
+[Explore 30 applications across 15 global challenges](#verifiable-evidence-across-15-global-challenges)
+
 ## What this is NOT
 
 - **Not a blockchain or cryptocurrency.** There is no peer-to-peer network, consensus, mining, token, or proof of work.
@@ -58,6 +60,51 @@ python -c "from iel1_core import file_sha256; print(file_sha256('sample_evidence
 `verify` replays the supplied `ledger.jsonl`, checks entry order, previous-hash links, transition and state commitments, file-proof payload consistency, and the final `state.json`. It starts from `genesis.json` if present; otherwise it reconstructs the starting state from the first record.
 
 By default it does **not** rehash the original files. `--strict-files` compares a referenced file only when it finds that file in the ledger's `pending/` folder; missing originals do not make verification fail. Keep the original file separately if you want to verify its bytes against a recorded digest. A locally rewritten or truncated ledger can also form a self-consistent chain, so compare against an independently retained earlier commit hash when historical continuity matters.
+
+## Verifiable evidence across 15 global challenges
+
+**A refrigerated shipment arrives at the right temperature. Did it stay cold throughout the journey?** A final reading cannot answer that question. A reviewer can replay a recorded sequence, locate a warning, and check which readings supported it. An independent logger can help establish whether the temperature actually rose.
+
+The wider goal is to let a claim travel with evidence that others can check. Three questions guide the work.
+
+- **Recognition** — Which observation conflicts with the expected response?
+- **Prediction** — What does a model forecast, by when, and how often does it beat a simple baseline on unseen data?
+- **Certification** — Can someone independently recompute the recorded transitions and compare them with a trusted copy?
+
+IEL supports the third step. A domain model supplies the first two. A replayable certificate establishes consistency with the recorded evidence and rules. Its value depends on the quality and completeness of that evidence.
+
+### 30 proposed applications
+
+Each row pairs two research questions with evidence a reviewer could examine. These are proposed uses with separate validation requirements.
+
+| Global challenge | Application 1 | Application 2 | Evidence to check |
+|---|---|---|---|
+| Food security | Predict crop failures | Forecast regional shortages | Dated forecasts, harvests and inventories |
+| Food supply chains | Flag spoilage risk | Trace adulteration test results | Shipment logs and independent assays |
+| Healthcare | Audit evidence behind diagnostic reports | Flag gaps in patient monitoring | Instrument records and clinical review |
+| Climate change | Evaluate extreme weather forecasts | Check consistency across climate models | Archived model runs and observations |
+| AI reliability | Flag unsupported claims | Replay checks on generated reasoning | Source passages and executable checks |
+| Water security | Forecast groundwater levels | Flag water quality anomalies | Well readings and laboratory results |
+| Energy reliability | Anticipate grid faults | Estimate battery degradation | Outage logs and measured capacity |
+| Cybersecurity | Audit post-quantum implementation tests | Verify identity credential histories | Test vectors and signed issuer records |
+| Financial stability | Flag suspicious transactions | Forecast systemic stress | Reviewed cases and dated stress indicators |
+| Natural disasters | Forecast floods | Monitor slope instability | River gauges and displacement surveys |
+| Agriculture | Monitor soil health | Evaluate irrigation schedules | Soil samples, water use and yield |
+| Global logistics | Predict delivery disruptions | Trace product provenance | Delivery times and custody records |
+| Scientific reproducibility | Replay computational results | Check experimental evidence | Versioned code, raw data and calibration logs |
+| Quantum computing | Check reported circuit results | Track error patterns | Circuit specifications and repeated measurements |
+| Pollution | Forecast air quality | Audit industrial emissions | Independent monitors and inspection records |
+
+### Preliminary software checks
+
+Local exploratory runs on 14 December 2026 used an external response classifier and the [IEL core](iel1_core.py). The combined test harness is outside this repository. The counts below describe those runs only.
+
+- **75 archived synthetic cases** reproduced the stored case IDs, classifications, actions and response scores.
+- **20 designed sensor pairs** each produced a stronger action for the warning input. In 20 baseline–warning–baseline sequences, reviewing the recorded history exposed every intervening warning. The last reading alone showed none.
+- **442 historical records** from the scikit-learn diabetes dataset reproduced their original IEL commits when copied unchanged. Increasing the first field by one or removing the last field changed the commit in all 442 records for each edit. This tested record integrity. No clinical outcomes were predicted.
+- **A blind spot appeared in all 20 baseline cases.** Adding the same offset to the diagonals of both observed and reference matrices triggered no warning. Independent calibration matters because shared errors can cancel.
+
+These tests establish no forecast accuracy for the 30 applications. A first field trial could record cold-chain predictions one hour in advance, compare them with an independent logger on unseen shipments, and report missed excursions, false alarms and warning time against a simple temperature threshold.
 
 ## The state rule
 
