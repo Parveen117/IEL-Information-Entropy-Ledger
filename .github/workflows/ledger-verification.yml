@@ -15,6 +15,8 @@ jobs:
           python-version: '3.12'
       - name: Replay 30 global application examples against IEL
         run: python3.12 -IB global_applications.py
+      - name: Replay relational-science history distinction and altered-record control
+        run: python3.12 -B relational_science_demo.py --verify relational_science_demo_result.json
       - name: Verify the published demonstration ledger
         run: python iel1_cli_v2.py verify --dir demo_ledger
       - name: Reproduce the documented ledger transitions

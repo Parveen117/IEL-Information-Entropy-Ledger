@@ -1,0 +1,28 @@
+{
+  "alternate_valid_history_differs_from_retained_head": true,
+  "distinct_transition_hash": true,
+  "evidence_class": "SYNTHETIC_EXACT_LOCAL_REPLAY",
+  "history_a": {
+    "commit_hash": "f3a6ba203629df65a8b47199b02263dd2092b28d8b7d57cd1a42c7384720b61a",
+    "effect": 123,
+    "valid_replay": true
+  },
+  "history_b": {
+    "commit_hash": "4cfe1f4465380be02233c1fafda7617428f947f899ca6c773efde8afaf06d06f",
+    "effect": 124,
+    "valid_replay": true
+  },
+  "same_state_hash": true,
+  "scope": "Declared synthetic effects and internal ledger consistency only; external head authenticity and input truth are not established.",
+  "shared_final_state": {
+    "E": 12,
+    "I": 42,
+    "theta": 1
+  },
+  "start_state": {
+    "E": 0,
+    "I": 42,
+    "theta": 0
+  },
+  "unrehashed_edit_rejected": true
+}
